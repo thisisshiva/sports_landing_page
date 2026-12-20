@@ -31,7 +31,7 @@ export function AchievementsSection() {
     },
     {
       icon: Eye,
-      value: "12M+",
+      value: "15M+",
       label: "Cricheros Viewers"
     },
     {
@@ -112,9 +112,6 @@ export function AchievementsSection() {
         {/* Tournament Players Legacy */}
         <div className="mt-12 pt-8 border-t border-[#a7fa25]/20">
           <div className="text-center mb-12 pt-4">
-            <span className="inline-block bg-white/10 backdrop-blur-sm border border-[#a7fa25]/40 text-[#a7fa25] text-sm px-4 py-2 rounded-full mb-4">
-              Approximate
-            </span>
             <h3 className="text-3xl mb-2">Talent From Our Tournaments</h3>
           </div>
 
