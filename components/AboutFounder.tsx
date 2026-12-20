@@ -9,12 +9,12 @@ export function AboutFounder() {
     },
     {
       icon: Users,
-      value: "10,000+",
+      value: "15,000+",
       label: "Players Engaged"
     },
     {
       icon: Target,
-      value: "300+",
+      value: "400+",
       label: "Clubs & Academies"
     },
     {

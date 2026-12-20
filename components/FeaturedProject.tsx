@@ -35,7 +35,7 @@ export function FeaturedProject() {
           <div className="relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <ImageWithFallback 
-                src="LCL_JK.svg"
+                src="/LCL_JK.webp"
                 alt="Legends Corporate League"
                 className="w-full h-[400px] object-cover"
               />
