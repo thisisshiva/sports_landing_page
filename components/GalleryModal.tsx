@@ -1,8 +1,11 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { X } from "lucide-react";
+import galleryManifest from "@/data/gallery-manifest.json";
+
+const manifest = galleryManifest as Record<string, string[]>;
 
 interface GalleryModalProps {
   isOpen: boolean;
@@ -13,51 +16,9 @@ interface GalleryModalProps {
 }
 
 export function GalleryModal({ isOpen, onClose, title, year, description }: GalleryModalProps) {
-  const [images, setImages] = useState<string[]>([]);
-  const [loading, setLoading] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-
-  const fetchImages = useCallback(async (folder: string) => {
-    setLoading(true);
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000);
-      
-      const response = await fetch(`/api/gallery?folder=${encodeURIComponent(folder)}`, {
-        signal: controller.signal
-      });
-      
-      clearTimeout(timeoutId);
-      
-      if (!response.ok) {
-        throw new Error(`Failed to fetch images: ${response.statusText}`);
-      }
-      const data = await response.json();
-      setImages(data.images || []);
-    } catch (error: any) {
-      if (error.name === 'AbortError') {
-        console.error("Request timeout: Taking too long to fetch images");
-      } else {
-        console.error("Error fetching images:", error);
-      }
-      setImages([]);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (isOpen && year) {
-      const sanitizedYear = year.trim();
-      if (sanitizedYear) {
-        fetchImages(sanitizedYear);
-      }
-    } else {
-      setImages([]);
-      setSelectedImage(null);
-      setLoading(false);
-    }
-  }, [isOpen, year, fetchImages]);
+  const sanitizedYear = year ? year.trim() : "";
+  const images = isOpen && sanitizedYear ? (manifest[sanitizedYear] ?? []) : [];
 
   // Handle escape key and body scroll
   useEffect(() => {
@@ -186,17 +147,13 @@ export function GalleryModal({ isOpen, onClose, title, year, description }: Gall
               </div>
             )}
             
-            {loading ? (
-              <div className="flex items-center justify-center py-20" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', paddingTop: '5rem', paddingBottom: '5rem' }}>
-                <div className="text-gray-500" style={{ color: '#6b7280' }}>Loading images...</div>
-              </div>
-            ) : images.length === 0 ? (
+            {images.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-20" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', paddingTop: '5rem', paddingBottom: '5rem' }}>
                 <div className="text-gray-500 text-lg mb-2" style={{ color: '#6b7280', fontSize: '1.125rem', marginBottom: '0.5rem' }}>
                   No images available for {year}
                 </div>
                 <div className="text-gray-400 text-sm" style={{ color: '#9ca3af', fontSize: '0.875rem' }}>
-                  This gallery folder is empty or doesn't exist.
+                  This gallery folder is empty or doesn&apos;t exist.
                 </div>
               </div>
             ) : (
