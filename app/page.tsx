@@ -4,6 +4,8 @@ import { ServicesSection } from "@/components/ServicesSection";
 import { AchievementsSection } from "@/components/AchievementsSection";
 import { FeaturedProject } from "@/components/FeaturedProject";
 import { TournamentsGrid } from "@/components/TournamentsGrid";
+import { BoxCricketSection } from "@/components/BoxCricketSection";
+import { VenueSection } from "@/components/VenueSection";
 import { GallerySection } from "@/components/GallerySection";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ContactForm } from "@/components/ContactForm";
@@ -18,6 +20,8 @@ export default function App() {
       <AchievementsSection />
       <FeaturedProject />
       <TournamentsGrid />
+      <BoxCricketSection />
+      <VenueSection />
       <GallerySection />
       <TestimonialsSection />
       <ContactForm />
