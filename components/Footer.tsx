@@ -44,6 +44,13 @@ export function Footer() {
       contactSection.scrollIntoView({behavior:"smooth", block: "start"})
     }
   }
+
+  const scrollToBoxCricket = () => {
+    const boxCricketSection = document.getElementById("box-cricket");
+    if (boxCricketSection) {
+      boxCricketSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
   return (
     <footer className="bg-slate-900 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -138,9 +145,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#" className="text-gray-400 hover:text-[#a7fa25] transition-colors">
+                <button onClick={scrollToBoxCricket} className="text-gray-400 hover:text-[#a7fa25] transition-colors">
                   Box Cricket
-                </a>
+                </button>
               </li>
               <li>
                 <a href="#" className="text-gray-400 hover:text-[#a7fa25] transition-colors">

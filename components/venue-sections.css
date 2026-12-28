@@ -1,0 +1,230 @@
+.jkx {
+  padding: 5rem 0;
+  line-height: 1.5;
+}
+
+.jkx * {
+  box-sizing: border-box;
+}
+
+.jkx-wrap {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.jkx-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.jkx-head h2 {
+  font-size: 2.25rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.jkx-head p {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin: 0 auto;
+  max-width: 46rem;
+  text-wrap: balance;
+}
+
+.jkx figure {
+  position: relative;
+  margin: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #2a2a2a;
+  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.35);
+}
+
+.jkx figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.jkx figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3rem 1.25rem 1rem;
+  color: #fff;
+  font-size: 1rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.jkx-btn {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border-radius: 0.5rem;
+  background: #a7fa25;
+  color: #3a3a3a;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+
+.jkx-btn:hover {
+  background: #95e020;
+}
+
+.jkx-btn:focus-visible {
+  outline: 3px solid #a7fa25;
+  outline-offset: 3px;
+}
+
+#box-cricket {
+  background: linear-gradient(to bottom right, rgba(167, 250, 37, 0.1), #f9fafb);
+}
+
+#box-cricket .jkx-head p {
+  color: #374151;
+}
+
+.jkx-box {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.jkx-box figure {
+  aspect-ratio: 3 / 2;
+}
+
+.jkx-cta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+#venue {
+  background: linear-gradient(to bottom right, #545454, #2a2a2a);
+  color: #fff;
+}
+
+#venue .jkx-head p {
+  color: #d1d5db;
+}
+
+.jkx-pano {
+  height: 15rem;
+  margin-bottom: 1.5rem !important;
+}
+
+.jkx-venue {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.jkx-venue figure {
+  aspect-ratio: 4 / 3;
+}
+
+.jkx-card {
+  background: #fff;
+  color: #1f2937;
+  border-radius: 1rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.jkx-card h3 {
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 400;
+  margin: 0 0 1.25rem;
+}
+
+.jkx-card dl {
+  margin: 0;
+}
+
+.jkx-card dt {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.jkx-card dd {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+}
+
+.jkx-card dd:last-child {
+  margin-bottom: 0;
+}
+
+.jkx-card .jkx-btn {
+  text-align: center;
+}
+
+@media (min-width: 40rem) {
+  .jkx-wrap {
+    padding: 0 1.5rem;
+  }
+
+  .jkx-pano {
+    height: auto;
+    aspect-ratio: 1280 / 340;
+  }
+}
+
+@media (min-width: 48rem) {
+  .jkx-box {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .jkx-box figure {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .jkx-box figure:first-child {
+    grid-row: 1 / 3;
+    aspect-ratio: 3 / 2;
+  }
+
+  .jkx-box figure:not(:first-child) img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .jkx-venue {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .jkx-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .jkx-wrap {
+    padding: 0 2rem;
+  }
+
+  .jkx-venue {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .jkx-card {
+    grid-column: auto;
+  }
+
+  .jkx-venue figure {
+    aspect-ratio: auto;
+  }
+
+  .jkx-venue figure img {
+    position: absolute;
+    inset: 0;
+  }
+}
