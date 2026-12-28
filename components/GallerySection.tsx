@@ -1,11 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import galleryManifest from "@/data/gallery-manifest.json";
 
-interface GalleryImage {
-  url: string;
-  category: string;
-}
+const manifest = galleryManifest as Record<string, string[]>;
 
 // Map category names to folder names
 const categoryToFolder: Record<string, string> = {
@@ -16,60 +14,22 @@ const categoryToFolder: Record<string, string> = {
   "All": "all"
 };
 
+const INITIAL_VISIBLE = 8;
+
 export function GallerySection() {
   const categories = ["All", "Match Highlights", "Trophy Celebrations", "Team Photos", "News Features"];
   const [activeCategory, setActiveCategory] = useState("All");
-  const [galleryImages, setGalleryImages] = useState<GalleryImage[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
 
-  useEffect(() => {
-    const fetchAllImages = async () => {
-      setLoading(true);
-      const allImages: GalleryImage[] = [];
+  const folder = categoryToFolder[activeCategory] ?? "all";
+  const categoryImages = manifest[folder] ?? [];
+  const visibleImages = categoryImages.slice(0, visibleCount);
+  const hasMore = visibleCount < categoryImages.length;
 
-      // Fetch images from "all" folder
-      try {
-        const allResponse = await fetch("/api/gallery?folder=all");
-        if (allResponse.ok) {
-          const allData = await allResponse.json();
-          allImages.push(...allData.images.map((url: string) => ({
-            url,
-            category: "All"
-          })));
-        }
-      } catch (error) {
-        console.error("Error fetching 'all' images:", error);
-      }
-
-      // Fetch images from each category folder
-      for (const [category, folder] of Object.entries(categoryToFolder)) {
-        if (category === "All") continue; // Already handled above
-
-        try {
-          const response = await fetch(`/api/gallery?folder=${folder}`);
-          if (response.ok) {
-            const data = await response.json();
-            allImages.push(...data.images.map((url: string) => ({
-              url,
-              category
-            })));
-          }
-        } catch (error) {
-          console.error(`Error fetching ${category} images:`, error);
-        }
-      }
-
-      setGalleryImages(allImages);
-      setLoading(false);
-    };
-
-    fetchAllImages();
-  }, []);
-
-  // Filter images based on active category
-  const filteredImages = activeCategory === "All" 
-    ? galleryImages.filter(img => img.category === "All")
-    : galleryImages.filter(img => img.category === activeCategory);
+  const handleCategoryChange = (category: string) => {
+    setActiveCategory(category);
+    setVisibleCount(INITIAL_VISIBLE);
+  };
 
   return (
     <div id="gallery" className="py-20 bg-gray-50">
@@ -84,7 +44,7 @@ export function GallerySection() {
           {categories.map((category) => (
             <button
               key={category}
-              onClick={() => setActiveCategory(category)}
+              onClick={() => handleCategoryChange(category)}
               className={`px-6 py-2 rounded-full transition-all ${
                 activeCategory === category
                   ? "bg-[#a7fa25] text-[#545454]"
@@ -97,30 +57,39 @@ export function GallerySection() {
         </div>
 
         {/* Gallery Grid */}
-        {loading ? (
-          <div className="text-center py-12">
-            <p className="text-gray-600">Loading gallery images...</p>
-          </div>
-        ) : filteredImages.length === 0 ? (
+        {categoryImages.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-gray-600">No images found in this category.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {filteredImages.map((image, index) => (
-              <div 
-                key={`${image.category}-${index}`}
-                className="group relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer aspect-square"
-              >
-                <ImageWithFallback 
-                  src={image.url}
-                  alt={`Gallery image ${index + 1} - ${image.category}`}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors"></div>
+          <>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {visibleImages.map((url, index) => (
+                <div
+                  key={`${activeCategory}-${url}`}
+                  className="group relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all cursor-pointer aspect-square"
+                >
+                  <ImageWithFallback
+                    src={url}
+                    alt={`Gallery image ${index + 1} - ${activeCategory}`}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors"></div>
+                </div>
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="text-center mt-10">
+                <button
+                  onClick={() => setVisibleCount((prev) => prev + INITIAL_VISIBLE)}
+                  className="bg-[#545454] text-white px-8 py-3 rounded-lg hover:bg-[#3a3a3a] transition-colors"
+                >
+                  Show More ({categoryImages.length - visibleCount} remaining)
+                </button>
               </div>
-            ))}
-          </div>
+            )}
+          </>
         )}
       </div>
     </div>

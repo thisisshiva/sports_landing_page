@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-gallery-manifest.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "gallery:manifest": "node scripts/generate-gallery-manifest.mjs",
+    "images:optimize": "node scripts/optimize-images.mjs && node scripts/generate-gallery-manifest.mjs"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.30.0",

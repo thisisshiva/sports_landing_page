@@ -54,9 +54,10 @@ export function HeroSection() {
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
               <div className="absolute inset-0 bg-gradient-to-tr from-[#a7fa25]/20 to-transparent z-10"></div>
               <ImageWithFallback 
-                // src="/static/images/founder_cover.jpg"
-                src="/founder_cover_2.svg"
-                alt="Neeraj Sachdeva "
+                src="/founder_cover_2.webp"
+                alt="Neeraj Sachdeva"
+                loading="eager"
+                fetchPriority="high"
                 className="w-full h-[500px] object-cover"
               />
             </div>
