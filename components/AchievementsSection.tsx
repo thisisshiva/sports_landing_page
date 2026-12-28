@@ -16,7 +16,7 @@ export function AchievementsSection() {
   const metrics = [
     {
       icon: Trophy,
-      value: "60+",
+      value: "100+",
       label: "Sports Tournaments"
     },
     {

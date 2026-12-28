@@ -4,7 +4,7 @@ export function AboutFounder() {
   const highlights = [
     {
       icon: Trophy,
-      value: "60+",
+      value: "100+",
       label: "Tournaments Completed"
     },
     {
@@ -34,7 +34,7 @@ export function AboutFounder() {
 
         <div className="max-w-4xl mx-auto mb-16">
           <p className="text-lg text-gray-700 leading-relaxed text-center">
-            With 7+ years of experience in sports event management, Neeraj has executed 60+ tournaments, 
+            With 7+ years of experience in sports event management, Neeraj has executed 100+ tournaments, 
             youth leagues, and corporate events across North India. His vision is to build structured sports 
             platforms that empower talent, promote fitness, and elevate corporate sports culture.
           </p>
